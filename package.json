@@ -1,0 +1,96 @@
+{
+  "name": "cbo-preview-interceptor",
+  "displayName": "cbo-preview-interceptor",
+  "description": "intercept API calls and record them for cbo preview site",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "demo-recorder",
+        "name": "demo-recorder",
+        "fullName": "Demo Recorder",
+        "description": "Records network calls from a QA page for demo mocking",
+        "isSticky": false
+      }
+    ],
+    "commands": [
+      {
+        "command": "cbo-preview-interceptor.helloWorld",
+        "title": "Hello World"
+      }
+    ],
+    "configuration": {
+      "title": "Demo Recorder",
+      "properties": {
+        "demoRecorder.outputDir": {
+          "type": "string",
+          "default": "fixtures",
+          "description": "Directory (relative to workspace root) where fixture files are saved"
+        },
+        "demoRecorder.headless": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run Playwright in headless mode"
+        },
+        "demoRecorder.networkIdleTimeout": {
+          "type": "number",
+          "default": 2000,
+          "description": "Milliseconds to wait after last network activity before stopping recording"
+        },
+        "demoRecorder.stripSensitiveHeaders": {
+          "type": "boolean",
+          "default": false,
+          "description": "Strip Authorization/Cookie headers from saved fixtures"
+        },
+        "demoRecorder.ignoredUrlPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Array of glob/regex patterns for URLs to exclude from recording"
+        },
+        "demoRecorder.captureStaticAssets": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include JS/CSS/image requests in fixtures"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}
